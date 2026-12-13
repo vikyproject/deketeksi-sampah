@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoScan AI — Sistem Pemilah Sampah Cerdas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrapper">
+      <!-- Header -->
+      <header class="site-header">
+        <div class="logo-chip">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#4caf78"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"
+            />
+            <path d="M8 12l3 3 5-5" />
+          </svg>
+          <span>EcoScan AI — Proyek Informatika</span>
+        </div>
+        <h1>Pemilah Sampah<br /><em>Berbasis AI</em></h1>
+        <p class="subtitle">
+          Klasifikasi material limbah secara real-time dengan deep learning
+        </p>
+        <div class="model-status">
+          <div class="status-dot" id="status-dot"></div>
+          <span id="status-text">Memuat model kecerdasan buatan…</span>
+        </div>
+      </header>
+
+      <!-- Category Legend -->
+      <div class="legend">
+        <div class="legend-card organik">
+          <div class="legend-icon">🌿</div>
+          <div class="legend-label">Organik</div>
+          <div class="legend-desc">
+            Sisa makanan, daun, material hayati — tempat sampah hijau
+          </div>
+        </div>
+        <div class="legend-card anorganik">
+          <div class="legend-icon">♻️</div>
+          <div class="legend-label">Anorganik</div>
+          <div class="legend-desc">
+            Plastik, kertas, logam, kaca — tempat sampah biru
+          </div>
+        </div>
+        <div class="legend-card b3">
+          <div class="legend-icon">⚠️</div>
+          <div class="legend-label">B3</div>
+          <div class="legend-desc">
+            Baterai, elektronik, bahan kimia — tempat sampah merah
+          </div>
+        </div>
+      </div>
+
+      <!-- Scanner Panel -->
+      <div class="scanner-panel">
+        <!-- Mode tabs -->
+        <div class="mode-tabs">
+          <button
+            class="tab-btn"
+            id="btn-webcam"
+            onclick="switchMode('webcam')"
+          >
+            <svg viewBox="0 0 24 24">
+              <rect x="2" y="7" width="15" height="12" rx="2" />
+              <path d="M17 12l5-3v10l-5-3" />
+              <circle cx="9.5" cy="13" r="1" />
+            </svg>
+            Mode Webcam
+          </button>
+          <button
+            class="tab-btn"
+            id="btn-upload"
+            onclick="switchMode('upload')"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            Upload Gambar
+          </button>
+        </div>
+
+        <!-- Viewfinder -->
+        <div class="viewfinder" id="viewfinder">
+          <div class="vf-corner-tr"></div>
+          <div class="vf-corner-bl"></div>
+          <div class="scan-line" id="scan-line"></div>
+
+          <div id="webcam-container"></div>
+          <img id="image-preview" alt="Preview gambar" />
+
+          <!-- Upload prompt -->
+          <div
+            class="upload-prompt"
+            id="upload-zone"
+            style="display: none"
+            onclick="document.getElementById('file-input').click()"
+          >
+            <div class="upload-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+            </div>
+            <p>Klik untuk pilih foto sampah</p>
+            <span>JPG, PNG, WEBP didukung</span>
+          </div>
+        </div>
+        <input
+          type="file"
+          id="file-input"
+          accept="image/*"
+          onchange="loadImage(event)"
+        />
+      </div>
+
+      <!-- Result Panel -->
+      <div class="result-panel" id="result-panel">
+        <div class="result-row">
+          <div class="result-badge" id="result-badge">🔍</div>
+          <div class="result-info">
+            <div class="result-object" id="label-benda">
+              Terdeteksi: <strong>—</strong>
+            </div>
+            <div class="result-category" id="label-kategori">
+              Menunggu Deteksi
+            </div>
+            <div class="result-action" id="label-edukasi">
+              Pilih mode di atas untuk memulai klasifikasi material sampah.
+            </div>
+          </div>
+        </div>
+        <div class="confidence-track">
+          <div class="conf-label">
+            <span>Tingkat Keyakinan Model</span>
+            <span id="conf-pct">—</span>
+          </div>
+          <div class="conf-bar-bg">
+            <div id="conf-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        EcoScan AI · Proyek Informatika · Powered by Google Teachable Machine +
+        TensorFlow.js
+      </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
